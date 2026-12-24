@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { GithubLink } from "@/shared/components/github-link";
 import { ThemeToggle } from "@/shared/components/theme-toggle";
 import { getCurrentSession } from "@/lib/auth/server";
 import { UserMenu } from "@/shared/components/user-menu";
@@ -19,6 +20,7 @@ export async function PublicNavbar() {
                     mainLinks
                 </Link>
                 <div className="flex items-center gap-2">
+                    <GithubLink />
                     <ThemeToggle />
                     {session ? <UserMenu username={session.user.username} /> : <PublicMenu />}
                 </div>
