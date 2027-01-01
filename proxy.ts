@@ -8,6 +8,7 @@ export function proxy(request: NextRequest) {
     const nonce = Buffer.from(createUuid()).toString("base64");
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-nonce", nonce);
+    requestHeaders.set("Content-Security-Policy", createCsp(nonce));
 
     const response = NextResponse.next({
         request: {
